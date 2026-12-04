@@ -350,16 +350,10 @@ class HrPayslip(models.Model):
                 {
                     "name": holiday.holiday_status_id.name
                     or self.env._("Global Leaves"),
-                    "sequence": getattr(
-                        getattr(holiday.holiday_status_id, "work_entry_type_id", None),
-                        "sequence",
-                        5,
-                    ),
-                    "code": getattr(
-                        getattr(holiday.holiday_status_id, "work_entry_type_id", None),
-                        "code",
-                        "GLOBAL",
-                    ),
+                    "sequence": holiday.holiday_status_id.work_entry_type_id.sequence
+                    or 5,
+                    "code": holiday.holiday_status_id.work_entry_type_id.code
+                    or "GLOBAL",
                     "number_of_days": 0.0,
                     "number_of_hours": 0.0,
                     "contract_id": contract.id,
